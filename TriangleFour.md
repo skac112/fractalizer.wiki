@@ -89,7 +89,7 @@ d.strDoc((g, ori))
 
 
 ![svg](output_2_0.svg)
-<img src="output_2_0.svg">
+<img src="https://github.com/skac112/fractalizer.wiki/output_2_0.svg">
 
 
 
