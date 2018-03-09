@@ -1,4 +1,4 @@
-
+# Partitioning a triangle
 
 ```scala212
 pprintConfig() = pprintConfig().copy(height = 10000)
@@ -89,6 +89,7 @@ d.strDoc((g, ori))
 
 
 ![svg](output_2_0.svg)
+<img src="./output_2_0.svg">
 
 
 
