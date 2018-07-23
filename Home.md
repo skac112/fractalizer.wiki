@@ -1,3 +1,31 @@
-Welcome to the fractalizer wiki!
+# Introduction
 
-[TriangleFour](TriangleFour.md)
+Fractalizer uses so-called nodes to create graphics. Node processes input graphics and creates output grapcics. Node is essentially a function with "pseudo-signature":
+
+`(graphics, graphics) => (graphics, graphics)`
+
+where `graphics` is a sequence of graphical objects.
+
+Nodes can be combined to create more complex nodes.
+
+# Channels
+
+As you can see above node proceeds a pair of graphic sequences and produces a pair of graphic sequences. Why so? 
+First element in a pair is a so-called proc channel and second is so-called draw channel. Proc channel is where main drawing "logic" happens. Draw channel is for producing output. When building complex nodes, finally, graphics from proc channel should be added to draw channel to create a drawing.
+Channels are treated differently by node internals - see below.
+
+# Node set function
+
+Although from "the outside" node is a function described above, it has some internals which determine this function. There is another function in node - the set function which has the same signature as basic function ("transfer function"). Set function determines "transfer function" in such a way:
+
+`node(proc, draw) = {`
+  `val o = node.setFun(graphics, graphics)`
+  `(o._1, draw ++ o._2)`
+`}`
+
+
+
+
+
+
+
