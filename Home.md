@@ -16,7 +16,7 @@ Channels are treated differently by node internals - see below.
 
 # Node set function
 
-Although from "the outside" node is a function described above, it has some internals which determine this function. There is another function in node - the set function which has the same signature as basic function ("transfer function"). Set function determines "transfer function" in such a way:
+Although from "the outside" node is a function described above, it has some internals which determine this function. There is another function in node - the **set function**. It has the same signature as basic function ("transfer function"). Set function determines "transfer function" in such a way:
 
 `node(proc, draw) = {
   val o = node.setFun(graphics, graphics);
@@ -24,6 +24,7 @@ Although from "the outside" node is a function described above, it has some inte
 }`
 
 That means that set function determines directly an output of proc channel and determines what **will be added** to draw channel.
+Such a design allows to successively add graphics to draw and simultaneously process graphics from simple to complex by e.g. splitting shapes into components.
 
 
 
