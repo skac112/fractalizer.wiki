@@ -23,7 +23,7 @@ Although from "the outside" node is a function described above, it has some inte
   (o._1, draw ++ o._2)
 }`
 
-That means that set function determines directly an output of proc channel and determines what **will be added** to draw channel (For functional geeks - it essentially works as a Writer monad).
+That means that set function determines directly an output of proc channel and determines what **will be added** to draw channel (for fp geeks - it essentially works as a Writer monad).
 Such a design allows to successively add graphics to draw and simultaneously process graphics from simple to complex by e.g. splitting shapes into components.
 
 
