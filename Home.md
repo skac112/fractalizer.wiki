@@ -11,7 +11,7 @@ Nodes can be combined to create more complex nodes.
 # Channels
 
 As you can see above node proceeds a pair of graphic sequences and produces a pair of graphic sequences. Why so? 
-First element in a pair is a so-called **proc channel** and second is so-called **draw channel**. Proc channel is where main drawing "logic" happens. Draw channel is for producing output. When building complex nodes, finally, graphics from proc channel should be added to draw channel to create a drawing.
+First element in a pair is a so-called **proc channel** and second is so-called **draw channel**. Proc channel is where main drawing "logic" happens. Draw channel is for producing output. When building complex nodes, finally, graphics from proc channel should be added to draw channel to create a drawing later.
 Channels are treated differently by node internals - see below.
 
 # Set function
@@ -23,7 +23,7 @@ Although from "the outside" node is a function described above, it has some inte
   (o._1, draw ++ o._2)
 }`
 
-That means that set function determines directly an output of proc channel and determines what **will be added** to draw channel.
+That means that set function determines directly an output of proc channel and determines what **will be added** to draw channel (For functional geeks - it essentially works as a Writer monad).
 Such a design allows to successively add graphics to draw and simultaneously process graphics from simple to complex by e.g. splitting shapes into components.
 
 
