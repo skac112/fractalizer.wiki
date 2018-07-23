@@ -1,6 +1,6 @@
 # Introduction
 
-Fractalizer uses so-called nodes to create graphics. Node processes input graphics and creates output grapcics. Node is essentially a function with "pseudo-signature":
+The general rule of working in fractalizer is to process simple graphics to create complex ones. For this purpose, the so-called nodes are used. Node processes input graphics and creates output graphics. Node is essentially a function with "pseudo-signature":
 
 `(graphics, graphics) => (graphics, graphics)`
 
@@ -11,7 +11,7 @@ Nodes can be combined to create more complex nodes.
 # Channels
 
 As you can see above node proceeds a pair of graphic sequences and produces a pair of graphic sequences. Why so? 
-First element in a pair is a so-called proc channel and second is so-called draw channel. Proc channel is where main drawing "logic" happens. Draw channel is for producing output. When building complex nodes, finally, graphics from proc channel should be added to draw channel to create a drawing.
+First element in a pair is a so-called **proc channel** and second is so-called **draw channel**. Proc channel is where main drawing "logic" happens. Draw channel is for producing output. When building complex nodes, finally, graphics from proc channel should be added to draw channel to create a drawing.
 Channels are treated differently by node internals - see below.
 
 # Set function
