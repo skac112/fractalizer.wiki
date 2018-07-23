@@ -14,7 +14,7 @@ As you can see above node proceeds a pair of graphic sequences and produces a pa
 First element in a pair is a so-called proc channel and second is so-called draw channel. Proc channel is where main drawing "logic" happens. Draw channel is for producing output. When building complex nodes, finally, graphics from proc channel should be added to draw channel to create a drawing.
 Channels are treated differently by node internals - see below.
 
-# Node set function
+# Set function
 
 Although from "the outside" node is a function described above, it has some internals which determine this function. There is another function in node - the **set function**. It has the same signature as basic function ("transfer function"). Set function determines "transfer function" in such a way:
 
